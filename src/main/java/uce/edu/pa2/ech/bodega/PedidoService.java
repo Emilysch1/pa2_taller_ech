@@ -22,11 +22,11 @@ public class PedidoService {
         // Pago
         pago.realizar(pedido.getTotal());
 
-        // 🔥 Selección de comprobante
+        //Selección de comprobante
         Comprobante comprobante = comprobanteSelector.seleccionar(pedido.getTotal());
         comprobante.generar(pedido.getDestino());
 
-        // 🔥 Validar destino (correo)
+        // Validar destino (correo)
         if (pedido.getDestino() != null && pedido.getDestino().contains("@")) {
             Notificador notificador = selector.seleccionar(pedido.getTotal());
             notificador.enviar(pedido.getDestino(), "Pedido registrado");

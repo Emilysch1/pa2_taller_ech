@@ -14,26 +14,49 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private PedidoService pedidoService;
+        private AmbitoAplication ambitoAplication;
 
         @Inject
-        private PagoTarjetaCredito pagoTc;
+        private ClaseIntermedia claseIntermedia;
 
         @Inject
-        private PagoEfectivo pagoEf;
+        private AmbitoRequest ambitoRequest;
+
+        @Inject
+        private AmbitoInject ambitoInject;
+
+        @Inject
+        private AmbitoSingleton ambitoSingleton;
 
         @Override
-        public int run(String... args) {
+        public int run(String... arg) {
+            System.out.println(this.ambitoAplication);
+            System.out.println(this.ambitoAplication.incrementar());
+            System.out.println(this.ambitoAplication.incrementar());
+            System.out.println(this.ambitoAplication.incrementar());
 
-            // Caso 1 → PDF + correo
-            Pedido pedido1 = new Pedido("Emily", "Sprite", 1200, "correo@uce.edu.ec");
-            pedidoService.registrar(pedido1, pagoEf);
+            this.claseIntermedia.imprimirObjetoValor();
 
-            System.out.println("------------------");
+            /*
+             * System.out.println("-------Ambito Request--------");
+             * System.out.println(this.ambitoRequest.incrementar());
+             * System.out.println(this.ambitoRequest.incrementar());
+             * System.out.println(this.ambitoRequest.incrementar());
+             */
 
-            // Caso 2 → Físico + sin correo
-            Pedido pedido2 = new Pedido("Emily", "Coca", 80, "sinCorreo");
-            pedidoService.registrar(pedido2, pagoTc);
+            System.out.println("-------Ambito Inject--------");
+            System.out.println(this.ambitoInject.incrementar());
+            System.out.println(this.ambitoInject.incrementar());
+            System.out.println(this.ambitoInject.incrementar());
+
+            this.claseIntermedia.imprimirObjetoValorInject();
+
+            System.out.println("-------Ambito Singleton--------");
+            System.out.println(this.ambitoSingleton.incrementar());
+            System.out.println(this.ambitoSingleton.incrementar());
+            System.out.println(this.ambitoSingleton.incrementar());
+
+            this.claseIntermedia.imprimirObjetoValorSingleton();
 
             return 0;
         }
