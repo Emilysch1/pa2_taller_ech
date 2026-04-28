@@ -13,41 +13,22 @@ public class Main {
     }
 
     public static class App implements QuarkusApplication {
+      
         @Inject
-        private ProcesadorVentaService procesadorVentaService;
+       private ProcesadorVentaServiceTiempo procesadorVentaServiceTiempo;
 
-        @Inject
-        private EstadisticasVentasGlobales estadisticasVentasGlobales;
-
-        @Inject
-        private ProcesadorVentaService1 procesadorVentaService1;
-
-        @Inject
-        private ProcesadorVentaLinea procesadorVentaLinea;
+       @Inject
+       private ProcesadorInventarioService procesadorInventarioService;
 
         @Override
         public int run(String... arg) {
             System.out.println("---Procesador Venta Service---");
             Venta v1 = new Venta("Emily Chango", 70);
-            this.procesadorVentaService.procesar(v1);
-            Venta v2 = new Venta("Daniel Teran", 40);
-            this.procesadorVentaService.procesar(v2);
-            Venta v3 = new Venta("Pablo Castillo", 20);
-            this.procesadorVentaService.procesar(v3);
-
-            System.out.println("---Procesador Venta Service 1---");
-            Venta v4 = new Venta("Maria Perez", 20);
-            this.procesadorVentaService1.procesar(v4);
-            Venta v5 = new Venta("Juan Gomez", 20);
-            this.procesadorVentaService1.procesar(v5);
-
-            System.out.println("---Procesador Venta Linea---");
-            Venta v6 = new Venta("Ana Lopez", 20);
-            this.procesadorVentaLinea.procesar(v6);
-            Venta v7 = new Venta("Carlos Ramirez", 20);
-            this.procesadorVentaLinea.procesar(v7);
-
-            this.estadisticasVentasGlobales.mostrarEstadisticasGlobales();
+            this.procesadorVentaServiceTiempo.procesar(v1);
+            System.out.println("---Reprocesar Venta Service 250 ---"    );
+            this.procesadorVentaServiceTiempo.reprocesar(v1);
+            System.out.println("---Procesador Inventario Service 500 ---"    );
+            this.procesadorInventarioService.procesar(v1);
 
             return 0;
         }

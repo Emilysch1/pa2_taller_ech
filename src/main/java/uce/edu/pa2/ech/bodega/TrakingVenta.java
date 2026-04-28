@@ -3,8 +3,8 @@ package uce.edu.pa2.ech.bodega;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.context.Dependent;
 
-//@ApplicationScoped // Se va acumular el tiempo de todas las ventas
-@Dependent // Se va a crear un nuevo objeto cada vez que se inyecte
+@ApplicationScoped // Se va acumular el tiempo de todas las ventas
+//@Dependent // Se va a crear un nuevo objeto cada vez que se inyecte
 public class TrakingVenta {
 
     private long tiempoInicio = 0;
