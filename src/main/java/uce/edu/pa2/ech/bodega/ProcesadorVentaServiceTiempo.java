@@ -7,7 +7,10 @@ import jakarta.inject.Inject;
 public class ProcesadorVentaServiceTiempo {
 
     @MedirTiempo
+    @Log
     public void procesar(Venta venta) {
+        // System.out.println("Entro al metodo con los siguientes valores: " +
+        // venta.getCliente());
 
         // Inicia la venta
         System.out.println("Procesando pedido");
@@ -15,11 +18,13 @@ public class ProcesadorVentaServiceTiempo {
         // consultando en la base de datos
         // finalizando la venta
         // voy a simular que el proceso de venta tarda 1 segundo
+
         try {
             Thread.sleep(100);
         } catch (Exception e) {
 
         }
+        System.out.println("final del proceso del pedido");
     }
 
     @MedirTiempo
@@ -31,6 +36,7 @@ public class ProcesadorVentaServiceTiempo {
         // consultando en la base de datos
         // finalizando la venta
         // voy a simular que el proceso de venta tarda 1 segundo
+        System.out.println("final del reproceso del pedido");
         try {
             Thread.sleep(250);
         } catch (Exception e) {
