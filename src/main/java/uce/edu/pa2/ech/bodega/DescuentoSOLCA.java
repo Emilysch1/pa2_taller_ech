@@ -1,8 +1,10 @@
 package uce.edu.pa2.ech.bodega;
 
+import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped
+@Priority(3)
 public class DescuentoSOLCA implements Descuento {
 
     @Override

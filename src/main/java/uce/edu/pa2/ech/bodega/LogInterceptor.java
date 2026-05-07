@@ -21,7 +21,7 @@ public class LogInterceptor {
             Venta venta = (Venta) obj;
             System.out.println(venta.getCliente());
             System.out.println(venta.getTotal());
-        }
+        } 
         Object resultado = context.proceed();
 
         return resultado;
